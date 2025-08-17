@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد يا ليث</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+  body{background:linear-gradient(to top,#ffe4e1,#fff);overflow-x:hidden;scroll-behavior:smooth;}
+  
+  /* Navbar */
+  nav{position:fixed;top:0;width:100%;background:rgba(255,182,193,0.9);display:flex;justify-content:center;gap:30px;padding:10px 0;z-index:1000;border-bottom:2px solid #ffb6c1;}
+  nav a{color:#fff;text-decoration:none;font-weight:700;transition:0.3s;}
+  nav a:hover{color:#ff1493;}
+  
+  /* Hero */
+  .hero{position:relative;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
+  .hero h1{
+    font-size:2.8rem;
+    color:#ff1493;
+    border-right:3px solid #ff1493;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 4s steps(30,end) forwards, blink 0.7s infinite;
+  }
+  @keyframes typing{to{width:100%;}}
+  @keyframes blink{50%{border-color:transparent;}}
+  
+  .hero button{margin-top:20px;padding:15px 30px;font-size:1.2rem;border:none;background:#ffd700;color:white;font-weight:bold;border-radius:50px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.2);transition:0.3s;}
+  .hero button:hover{transform:scale(1.1);background:#ffb800;}
+  
+  .counter{margin-top:30px;background:#fff0f5;padding:20px 40px;border-radius:20px;display:inline-block;box-shadow:0 8px 20px rgba(0,0,0,0.1);font-size:2rem;color:#ff1493;}
+  
+  /* Timeline */
+  .timeline{max-width:900px;margin:50px auto;position:relative;padding:20px 0;}
+  .timeline::before{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:4px;height:100%;background:#ffb6c1;}
+  .event{position:relative;width:45%;padding:25px;margin:20px 0;background:#fff0f5;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.15);opacity:0;transform:translateY(50px);transition:0.8s, transform 0.3s;}
+  .event.left{left:0;}
+  .event.right{left:55%;}
+  .event img{width:100%;border-radius:15px;margin-bottom:10px;transition:0.4s;}
+  .event img:hover{box-shadow:0 0 20px #ffb6c1;}
+  .event h3{font-size:1.3rem;color:#ff1493;margin-bottom:8px;}
+  .show{opacity:1!important;transform:translateY(0)!important;}
+  
+  /* رسالة الحب */
+  .footer-msg{text-align:center;margin:80px 0;}
+  .msg-box{
+    display:inline-block;
+    background:#fff;
+    padding:30px 40px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1.2rem;
+    color:#ff1493;
+    position:relative;
+  }
+  .msg-box:hover{transform:scale(1.05);}
+  .msg-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 1s ease;
+    margin-top:20px;
+    color:#333;
+    font-size:1rem;
+    line-height:1.8;
+    text-align:right;
+  }
+  .msg-box.open .msg-content{
+    max-height:1000px; /* كبير كفاية ليستوعب الرسالة */
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#timeline">الذكريات</a>
+  <a href="#footer">رسالة حب</a>
+</nav>
+
+<section class="hero">
+  <h1>Happy Birthday Laith 🎉</h1>
+  <button onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">ابدأ الذكريات ↓</button>
+  <div class="counter" id="loveCounter">0 ♥️</div>
+</section>
+
+<section class="timeline" id="timeline">
+  <div class="event left">
+    <img src="../img/awal-liqa.png" alt="ذكرى 1">
+    <h3>✨ أول لقاء</h3>
+  </div>
+  <div class="event right">
+    <img src="../img/risala-hob.png" alt="ذكرى 2">
+    <h3>💌 رسالة حب</h3>
+  </div>
+  <div class="event left">
+    <img src="../img/hedya-momyza.png" alt="ذكرى 3">
+    <h3>🎁 هدية مميزة</h3>
+  </div>
+</section>
+
+<section class="footer-msg" id="footer">
+  <div class="msg-box" onclick="this.classList.toggle('open')">
+    💌 افتح الرسالة
+    <div class="msg-content">
+       <p>
+انت مو بس مجرد شخص حبيته ولا مجرد انسان عادي لهف قلبي اله كل لحظه معك كل كلمه كنا نحكيها سوا كل لحظه صارت بينا تعلمت منها شغلات كتير حرفيا انت الانسان الوحيد لما تعرفت عليه تعلمت منه كيف اعيش وكيف اقدر الاشياء الصغيره اللي كنت اغفل عنها مو بس لانك موجود بس لانه انت خليتني احس بالامان وبالفرح الحقيقي .
+انت مو مجرد حبيبي انا عرفت منك معنى الصبر.. معك تعلمت كيف اضحك من كل قلبي افرح بدون سبب و احب بدون حدود كل يوم معك بحس قديش الحب حلو لما يكون صادق من الطرفين . 
+ واخر شيء بحكيه بتمنى ما يجي يوم ونبعد عن بعض بتنمى انو نضل سوا وما حد يخرب بينا .كتبتلك هاي رسالة وكل كلمه كتبتها من كل قلبي.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Love Counter
+  let counter = document.getElementById('loveCounter');
+  let count = 0;
+  let interval = setInterval(() => {
+    if(count < 100){
+      count++;
+      counter.textContent = count + " ♥️";
+    } else {
+      clearInterval(interval);
+    }
+  }, 40);
+
+  // Timeline scroll animation
+  const events = document.querySelectorAll('.event');
+  window.addEventListener('scroll', () => {
+    const triggerBottom = window.innerHeight*0.85;
+    events.forEach(event => {
+      const eventTop = event.getBoundingClientRect().top;
+      if(eventTop < triggerBottom){
+        event.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
